@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Smart Rabbit Math Teacher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX CSS and JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOdBn363vp1u32OD47hTEI+Q607W2mjkW0l1YNRWjndate35gtL10c47lTew" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+
+    <style>
+      body {
+        font-family: 'Nunito', 'Segoe UI', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        overscroll-behavior: none;
+      }
+      
+      /* Theme: Fresh Nature (Sky Blue 50 to Mint Green 50) */
+      .bg-nature-gradient {
+        background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%); /* sky-50 to emerald-50 (Mint) */
+      }
+
+      .font-zcool {
+        font-family: 'ZCOOL KuaiLe', cursive;
+      }
+
+      /* --- Animations --- */
+      
+      /* Jelly Bounce (For Title) */
+      @keyframes jellyBounce {
+        0%, 100% { transform: scale(1, 1) translateY(0); }
+        30% { transform: scale(1.1, 0.9) translateY(-10px); }
+        60% { transform: scale(0.95, 1.05) translateY(5px); }
+        80% { transform: scale(1.02, 0.98) translateY(-2px); }
+      }
+      .animate-jelly {
+        animation: jellyBounce 3s infinite ease-in-out;
+      }
+
+      /* Breathing Float (For Rabbit Head) - Softer, Mochi-like */
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      .animate-float {
+        animation: float 5s ease-in-out infinite;
+      }
+
+      /* Gentle Wand Wave (For Rabbit Hand) */
+      @keyframes softWave {
+        0%, 100% { transform: rotate(-5deg); }
+        50% { transform: rotate(5deg); }
+      }
+      .animate-wave {
+        animation: softWave 4s ease-in-out infinite;
+        transform-origin: center bottom; 
+      }
+      
+      /* Blinking Eyes */
+      @keyframes blink {
+        0%, 48%, 52%, 100% { transform: scaleY(1); }
+        50% { transform: scaleY(0.1); }
+      }
+      .animate-blink {
+        animation: blink 4s infinite;
+        transform-origin: center;
+      }
+
+      /* Tassel Swing */
+      @keyframes tasselSwing {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+      }
+      .animate-tassel {
+        animation: tasselSwing 3s ease-in-out infinite;
+        transform-origin: top center;
+      }
+
+      /* Candy Text 3D Effect - Soft & Round */
+      .text-candy {
+        text-shadow: 
+          3px 3px 0px #fff, 
+          5px 5px 0px rgba(0,0,0,0.05);
+      }
+      
+      /* Slide Up */
+      @keyframes slideUpFade {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-slide-up {
+        animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+      
+      /* Scrollbar - Pink & Cute */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 16px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #fbcfe8; /* Pink-200 */
+        border-radius: 99px;
+        border: 5px solid #fff;
+      }
+
+      /* --- Anti-Broken Image Strategy --- */
+      /* Hides any img tag inside message content areas */
+      .message-content img, .prose img {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        height: 0 !important;
+        width: 0 !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "d3": "https://aistudiocdn.com/d3@^7.9.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-nature-gradient h-screen w-screen overflow-hidden text-slate-700 select-none">
+    <div id="root" class="h-full w-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
